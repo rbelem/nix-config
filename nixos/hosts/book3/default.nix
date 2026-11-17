@@ -185,6 +185,25 @@ in
       # single source of truth; Hyprland reads its own tree and never sees that
       # option on its own.
       xkb = config.services.xserver.xkb;
+      # The omarchy package ships a Zoom *webapp* launcher (opens Zoom in a
+      # Chromium app window) alongside the flatpak Zoom this machine uses, and
+      # the app library lists both. A user-local shadow with Hidden=true makes
+      # Omarchy's hidden-entries scan drop the webapp entry. It must be a
+      # regular file in ~/.local/share/applications: the scan is `find -type f`,
+      # so a home-manager or L+ symlink would be invisible to it (unlike the
+      # XDG lookup, which does follow symlinks).
+      zoomWebappHiding = pkgs.writeText "omarchy-Zoom.desktop" ''
+        [Desktop Entry]
+        Version=1.0
+        Name=Zoom
+        Exec=omarchy-webapp-handler-zoom %u
+        Terminal=false
+        Type=Application
+        Icon=zoom
+        StartupNotify=true
+        MimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus
+        Hidden=true
+      '';
       inputLua = pkgs.writeText "input.lua" ''
         hl.config({
           input = {
@@ -224,6 +243,7 @@ in
       "L+ /home/rodrigo/.config/hypr/looknfeel.lua - - - - ${looknfeel}"
       "L+ /home/rodrigo/.config/hypr/input.lua - - - - ${inputLua}"
       "L+ /home/rodrigo/.local/share/icons/Yaru-blue - - - - /run/current-system/sw/share/icons/Yaru-blue"
+      "C+ /home/rodrigo/.local/share/applications/omarchy-Zoom.desktop 0644 rodrigo users - ${zoomWebappHiding}"
     ];
 
   # VM-only login for `nixos-rebuild build-vm`. The real machine keeps no

@@ -1,5 +1,5 @@
 # Why: modules/AGENTS.md#applications-available-through-the-omarchy-menu-as
-{ ... }:
+{ pkgs, ... }:
 {
   programs.nixarchy.apps = {
 
@@ -94,6 +94,14 @@
   # ── Preinstalls ─────────────────────────────────────────────────
     # obsidian.enable = true;  #@ obsidian  # unfree — Preinstalled upstream, opt-in here because it is unfree. Theme syncing needs the Omarchy theme selected under Appearance > Themes in the app; omarchy-theme-set-obsidian writes it on every theme change. 
   };
+
+  # ── Extra packages ──────────────────────────────────────────────
+  # Plain packages outside nixarchy's curated app list, in the same
+  # shape `nixarchy pkg add` writes. The Omarchy menu does not offer
+  # these and will not remove them.
+  environment.systemPackages = with pkgs; [  #@pkgs-begin
+    (pkgs.callPackage ./packages/hex.nix { })  #@pkg hex
+  ];  #@pkgs-end
 }
 
 # Offered by the Omarchy menu but with no nixpkgs equivalent:
