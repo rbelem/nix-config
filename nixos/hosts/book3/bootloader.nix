@@ -21,6 +21,13 @@
     '';
 
     kernelPackages = pkgs.linuxPackages_latest;
+    # Hibernate resume: the swap lives in /swap/swapfile on the btrfs root,
+    # so the kernel needs both resume= (boot.resumeDevice) and resume_offset
+    # (physical extent start, from `btrfs inspect-internal map-swapfile`).
+    # Without these the kernel can never find a hibernation image and every
+    # power-on after hibernate is a cold boot that silently drops the session.
+    resumeDevice = "/dev/disk/by-uuid/93ef5a4d-6ffb-49b0-8dc3-307105961945";
+
     kernelParams = [
       "quiet"
       "splash"
@@ -39,6 +46,8 @@
       # Suspend mode: s2idle (freeze) for Samsung Galaxy Book
       # Try "mem_sleep_default=deep" if S3 is supported
       "mem_sleep_default=s2idle"
+      # Hibernate resume offset for /swap/swapfile (btrfs); see resumeDevice above
+      "resume_offset=6224296"
     ];
     kernel.sysctl = {
       "vm.swappiness" = 1;
