@@ -36,17 +36,17 @@ in
   # You can change versions, add patches, set compilation flags, anything really.
   # https://nixos.wiki/wiki/Overlays
   modifications = final: prev: {
-    # devbox 0.20.0 (nixpkgs unstable still ships 0.18.4).
+    # devbox 0.22.0 (nixpkgs unstable still ships 0.18.4).
     # Drop this once nixpkgs catches up.
     devbox = prev.devbox.overrideAttrs (finalAttrs: _old: {
-      version = "0.20.0";
+      version = "0.22.0";
       src = final.fetchFromGitHub {
         owner = "jetify-com";
         repo = "devbox";
         tag = finalAttrs.version;
-        hash = "sha256-W2PFFNdrbGVIvlRqc5uzNTlg9cgxZGBGCsPtTU3xPGs=";
+        hash = "sha256-/qXHaUubRCVESbPrnxabdXP/0uUk0DSIUGSsWvKV2S0=";
       };
-      vendorHash = "sha256-HSWDqEGmqZtkQHw96lYewQFDBWt7zbV3xtFXyf07llM=";
+      vendorHash = "sha256-YrE6OR+21Nwf6EFAJkZk7HSN3t+JzA4TgRNH+ziQYYQ=";
       ldflags = [
         "-s"
         "-w"
