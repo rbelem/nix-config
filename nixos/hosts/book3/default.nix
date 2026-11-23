@@ -216,6 +216,29 @@ in
         MimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus
         Hidden=true
       '';
+      # Thumb back/forward jump the scrolling tape one column, moving
+      # focus with them (hl.dsp.layout("focus l/r") wraps and centres,
+      # unlike hl.dsp.focus, which would hop monitors at the tape edge).
+      # On a workspace with any other layout the scrolling message does
+      # not exist, so fall back to focus l/r instead of raising
+      # "Unknown dwindle layoutmsg".
+      thumbNav = pkgs.writeShellScript "hypr-thumb-nav" ''
+        direction="$1"
+        case "$(hyprctl -j activeworkspace | ${pkgs.jq}/bin/jq -r .tiledLayout)" in
+          scrolling)
+            case "$direction" in
+              back) exec hyprctl dispatch 'hl.dsp.layout("focus l")' ;;
+              fwd)  exec hyprctl dispatch 'hl.dsp.layout("focus r")' ;;
+            esac
+            ;;
+          *)
+            case "$direction" in
+              back) exec hyprctl dispatch 'hl.dsp.focus({ direction = "left" })' ;;
+              fwd) exec hyprctl dispatch 'hl.dsp.focus({ direction = "right" })' ;;
+            esac
+            ;;
+        esac
+      '';
       inputLua = pkgs.writeText "input.lua" ''
         hl.config({
           input = {
@@ -247,8 +270,11 @@ in
         -- Mouse column scrolling. A mouse button cannot modify a bind
         -- ("External events cannot be combined with other keys"), so the thumb
         -- buttons are direct steps rather than hold-and-roll.
-        hl.bind("mouse:275", hl.dsp.layout("move +col")) -- back: previous column
-        hl.bind("mouse:276", hl.dsp.layout("move -col")) -- forward: next column
+        -- routed through hypr-thumb-nav: scrolling workspaces move the
+        -- tape; anything else (e.g. the dwindle-pinned workspace 1)
+        -- falls back to focus left/right.
+        hl.bind("mouse:275", hl.dsp.exec_cmd("${thumbNav} back")) -- back
+        hl.bind("mouse:276", hl.dsp.exec_cmd("${thumbNav} fwd"))  -- forward
       '';
     in
     [
