@@ -84,6 +84,10 @@ in
   # brings Plasma back; nixos/desktop/kde.nix follows the same switch.
   programs.nixarchy.enable = true;
   programs.nixarchy.user = "rodrigo";
+  # MangoWM - alternative compositor for experimentation. The module adds a
+  # separate mango SDDM session (addLoginEntry defaults to true) while
+  # nixarchy/Hyprland stays the default, so both can be compared at the greeter.
+  programs.mango.enable = true;
   # `nixarchy-apply` copies ~/.config/nixarchy/apps.nix into this flake before
   # rebuilding. The default is /etc/nixos, which here holds only the stock
   # installer files — not this configuration.
