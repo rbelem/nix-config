@@ -47,6 +47,7 @@ in
     ./attic.nix
     ./bluetooth.nix
     ./bootloader.nix
+    ./clamav.nix
     ./display.nix
     ./forticlient.nix
     ./id.nix
