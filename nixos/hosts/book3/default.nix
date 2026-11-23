@@ -153,6 +153,17 @@ in
       home.packages = [
         inputs.mcp-nixarchy.packages.${pkgs.stdenv.hostPlatform.system}.mcp-nixarchy
       ];
+
+      # Flatpak cannot resolve NixOS's /etc/localtime symlink into the Nix
+      # store, so sandboxed apps (e.g. the Flathub Firefox) fall back to UTC
+      # even though time.timeZone is America/Manaus. Pass the zone explicitly
+      # to every Flatpak app through the global user override.
+      xdg.dataFile."flatpak/overrides/global".text = ''
+        [Context]
+
+        [Environment]
+        TZ=America/Manaus
+      '';
     };
   };
 
