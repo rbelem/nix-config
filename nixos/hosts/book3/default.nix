@@ -66,6 +66,7 @@ in
 
     ../../desktop/android.nix
     ../../desktop/fonts.nix
+    ../../desktop/hex.nix
     ../../desktop/kde.nix
     ../../desktop/monitor-brightness.nix
     ../../desktop/touch-scroll.nix
