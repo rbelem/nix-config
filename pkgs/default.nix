@@ -40,6 +40,11 @@ rec {
   # Omarchy wallpaper rotation plugin (rbelem/fresque fork, wrapped for NixOS)
   fresque = pkgs.callPackage ./fresque { };
 
+  # Local-first voice dictation (anomalyco/hex). Also declared in
+  # nixarchy/apps.nix via the flake's copy at nixarchy/packages/hex.nix;
+  # exporting it here lets the user service unit reference one definition.
+  hex = pkgs.callPackage ./hex.nix { };
+
   # === RT-AX88U packages ===
 
   # BSP kernel — cross-compiled with Broadcom blobs
