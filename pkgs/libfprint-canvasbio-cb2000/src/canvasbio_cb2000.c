@@ -107,7 +107,6 @@
 /* Validation thresholds */
 #define CB2000_POLL_DEBOUNCE_COUNT       1
 #define CB2000_POLL_STALE_TIMEOUT_MS 12000  /* ~12s max wait for finger */
-#define CB2000_STALE_FAILURES_BEFORE_HARD_RESET 3   /* stale failures before hard reset */
 #define CB2000_EARLY_PLACEMENT_POLLS    0   /* disabled (Windows parity) */
 #define CB2000_EARLY_PLACEMENT_DELAY_MS 400
 #define CB2000_REMOVAL_STABLE_OFF_COUNT  2
@@ -440,7 +439,6 @@ struct _FpiDeviceCanvasbioCb2000 {
     gboolean      force_recovery;
     gboolean      cancel_requested;     /* dev_cancel seen; abort at next safe point */
     gboolean      stale_cycle_pending;  /* last failure was a stale poll */
-    guint         stale_failures;       /* consecutive stale cycle failures */
     gboolean      initial_activation_done;
     Cb2000RuntimeConfig runtime_cfg;
 
@@ -5602,30 +5600,27 @@ cycle_run_state(FpiSsm *ssm, FpDevice *dev)
 }
 
 /*
- * Recovery policy for a failed cycle. WAIT_FINGER stale failures
- * (abandoned fingerprint prompt, sensor idle) get up to
- * CB2000_STALE_FAILURES_BEFORE_HARD_RESET - 1 soft recoveries — polling
- * rearm without USB reset — before escalating to a hard reset, so one
- * abandoned prompt cannot become a permanent USB reset loop. Removal
- * stale, and any non-stale failure, clears the streak and always hard
- * resets (post-capture sensor state needs re-init).
+ * Recovery policy for a failed cycle.
+ *
+ * A WAIT_FINGER stale timeout means "no finger was placed within the
+ * window" — an ordinary idle/abandoned-prompt condition, not a protocol
+ * fault. Escalating it to g_usb_device_reset() made every abandoned PAM
+ * prompt churn the USB bus (kernel: "reset high-speed USB device") every
+ * few seconds, forever, while the sensor was perfectly healthy. Idle
+ * stale failures therefore only ever get a soft rearm — no USB reset.
+ *
+ * Removal stale and any genuine (non-stale) failure still require a hard
+ * reset + re-init, because a post-capture sensor needs its state cleared.
  * Returns TRUE when the next cycle must hard reset + re-init.
  */
 static gboolean
 cb2000_cycle_failure_needs_hard_reset(FpiDeviceCanvasbioCb2000 *self)
 {
-    if (!self->stale_cycle_pending) {
-        self->stale_failures = 0;
-        return TRUE;
+    if (self->stale_cycle_pending) {
+        /* Idle/no-finger timeout: soft rearm, never a USB reset. */
+        return FALSE;
     }
 
-    self->stale_failures++;
-    if (self->stale_failures < CB2000_STALE_FAILURES_BEFORE_HARD_RESET)
-        return FALSE;
-
-    fp_warn("Escalating to hard reset after %u consecutive stale failures",
-            self->stale_failures);
-    self->stale_failures = 0;
     return TRUE;
 }
 
@@ -5772,7 +5767,6 @@ cycle_complete(FpiSsm *ssm, FpDevice *dev, GError *error)
     if (cb2000_cycle_failure_handle(self, dev, &error))
         return;
 
-    self->stale_failures = 0;
     self->stale_cycle_pending = FALSE;
 
     fp_dbg("[ STATS ] accepted=%u retry_total=%u bg=%u area=%u quality=%u precheck=%u enroll_div=%u dev_status=%u "
@@ -6027,7 +6021,6 @@ dev_open(FpDevice *device)
     self->early_timeout_id = 0;
     self->force_recovery = FALSE;
     self->stale_cycle_pending = FALSE;
-    self->stale_failures = 0;
     self->retry_total = 0;
     self->accepted_total = 0;
     memset(self->retry_cause_count, 0, sizeof(self->retry_cause_count));
@@ -6172,7 +6165,6 @@ dev_action_common_init(FpiDeviceCanvasbioCb2000 *self,
     self->force_recovery = FALSE;
     self->cancel_requested = FALSE;
     self->stale_cycle_pending = FALSE;
-    self->stale_failures = 0;
     self->previous_norm_valid = FALSE;
     self->retry_total = 0;
     self->accepted_total = 0;
