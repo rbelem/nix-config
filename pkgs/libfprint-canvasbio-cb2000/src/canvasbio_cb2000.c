@@ -5664,6 +5664,54 @@ cb2000_cycle_failure_handle(FpiDeviceCanvasbioCb2000 *self,
         return FALSE;
 
     hard_reset = cb2000_cycle_failure_needs_hard_reset(self);
+
+    /* An idle/no-finger timeout during an active auth action must be
+     * reported back to fprintd as a retry, not silently swallowed and
+     * retried forever: leaving the action open makes PAM hang while the
+     * sensor is polled indefinitely. Report it here and finish the action
+     * instead of starting another cycle. The device stays idle until the
+     * next request, so there is no USB churn. */
+    if (self->stale_cycle_pending) {
+        FpiDeviceAction action = fpi_device_get_current_action(dev);
+        GError *retry = NULL;
+
+        if (action == FPI_DEVICE_ACTION_NONE) {
+            /* No client is waiting: just stop polling. A fresh request
+             * reopens/rearms the sensor, so no USB reset is needed. */
+            fp_info("Idle no-finger timeout with no active action - stopping");
+            g_error_free(error);
+            *error_ptr = NULL;
+            self->force_recovery = FALSE;
+            return TRUE;
+        }
+
+        retry = fpi_device_retry_new(FP_DEVICE_RETRY_CENTER_FINGER);
+        fp_info("Idle no-finger timeout - reporting retry to fprintd");
+        switch (action) {
+        case FPI_DEVICE_ACTION_VERIFY:
+            fpi_device_verify_report(dev, FPI_MATCH_ERROR, NULL, retry);
+            fpi_device_verify_complete(dev, NULL);
+            break;
+        case FPI_DEVICE_ACTION_IDENTIFY:
+            fpi_device_identify_report(dev, NULL, NULL, retry);
+            g_clear_object(&self->identify_match);
+            fpi_device_identify_complete(dev, NULL);
+            break;
+        case FPI_DEVICE_ACTION_ENROLL:
+            fpi_device_enroll_complete(dev, NULL, retry);
+            break;
+        case FPI_DEVICE_ACTION_CAPTURE:
+            fpi_device_capture_complete(dev, NULL, retry);
+            break;
+        default:
+            g_error_free(retry);
+            break;
+        }
+        g_clear_error(error_ptr);
+        self->force_recovery = FALSE;
+        return TRUE;
+    }
+
     fp_warn("Cycle failed: %s - starting new cycle (%s)",
             error->message,
             hard_reset ? "hard reset + re-init" : "soft recovery");
