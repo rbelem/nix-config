@@ -163,11 +163,9 @@ in
       # store, so sandboxed apps (e.g. the Flathub Firefox) fall back to UTC
       # even though time.timeZone is America/Manaus. Pass the zone explicitly
       # to every Flatpak app through the global user override.
-      xdg.dataFile."flatpak/overrides/global".text = ''
-        [Context]
-
-        [Environment]
-        TZ=America/Manaus
+      # Flatpak rewrites that file, so it cannot be declared here.
+      home.activation.flatpakTimezone = ''
+        run ${pkgs.flatpak}/bin/flatpak override --user --env=TZ=${config.time.timeZone}
       '';
     };
   };
