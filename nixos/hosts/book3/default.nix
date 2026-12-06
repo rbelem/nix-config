@@ -336,6 +336,27 @@ in
     "rodrigo"
   ];
 
+  # Targeted sudo NOPASSWD for the unattended update pipeline
+  # (devbox-global/bin/system-update). Only these two exact commands are
+  # allowed without a password; everything else still prompts. The rebuild
+  # rule is scoped to this host's flake output, and the nix-env rule to the
+  # generation cleanup the pipeline runs before it.
+  security.sudo.extraRules = [
+    {
+      users = [ "rodrigo" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +1";
+          options = [ "NOPASSWD" ];
+        }
+        {
+          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake .#book3";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   # Power management
   services.logind.settings = {
     Login = {
