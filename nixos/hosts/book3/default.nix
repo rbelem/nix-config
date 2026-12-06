@@ -350,7 +350,7 @@ in
           options = [ "NOPASSWD" ];
         }
         {
-          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake .#book3";
+          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake .\\#book3";
           options = [ "NOPASSWD" ];
         }
       ];
