@@ -41,6 +41,18 @@
     openFirewall = true;
     settings.PasswordAuthentication = true;
     settings.KbdInteractiveAuthentication = true;
+
+    # Post-quantum host key only: hybrid ML-DSA-44 + Ed25519. OpenSSH has no
+    # pure-PQ signature key yet, and its client preference ranks ssh-ed25519
+    # above ssh-mldsa44-ed25519 — so keeping a classical host key means peers
+    # silently negotiate a non-PQ signature. This drops them.
+    # Trade-off: clients older than OpenSSH 10.x cannot connect.
+    hostKeys = [
+      {
+        type = "mldsa44-ed25519";
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+      }
+    ];
   };
 
   # Firewall (nftables)
