@@ -24,6 +24,24 @@
   security.pam.services.login.fprintAuth = true;
   security.pam.services.sudo.fprintAuth = true;
 
+  # Agent shells (OpenCode's `shell` tool, and anything else without a TTY)
+  # cannot answer a sudo password prompt, so a sudo call there hangs until
+  # the tool timeout. Two changes make that usable without changing how the
+  # password itself is checked: cap pam_fprintd at one 3-second probe (the
+  # default is 30 seconds and three tries) so sudo falls through to the
+  # password prompt instead of waiting for a finger that is not on the
+  # sensor, and make sudo's credential cache per-user rather than per-TTY
+  # so a single `sudo -v` in a terminal is reused by the agent's ttyless
+  # shell for 20 minutes.
+  security.pam.services.sudo.rules.auth.fprintd.args = [
+    "timeout=3"
+    "max-tries=1"
+  ];
+  security.sudo.extraConfig = ''
+    Defaults timestamp_type=global
+    Defaults timestamp_timeout=20
+  '';
+
   # pam_fprintd's default slot (after `unix`, before `unix-early`) makes it
   # the FIRST PAM conversation. SDDM's greeter (0.21, omarchy theme) submits
   # the typed password only against a password prompt, so under
