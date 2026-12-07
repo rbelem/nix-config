@@ -109,6 +109,22 @@
         {
           rt-ax88u-validation = custom.rt-ax88u-validation or null;
 
+          # Executable replacement for the port-status prose in docs/.
+          # Each assertion is a fact a document used to state by hand.
+          port-facts =
+            pkgs.runCommand "port-facts"
+              {
+                nativeBuildInputs = [
+                  pkgs.bash
+                  pkgs.gnugrep
+                  pkgs.coreutils
+                ];
+                src = ./.;
+              }
+              ''
+                bash $src/scripts/verify-port.sh --code-only $src
+                touch $out
+              '';
         }
       );
 
