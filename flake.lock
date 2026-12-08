@@ -920,11 +920,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1796668285,
-        "narHash": "sha256-gICShFcEZsaXVk/1ri5XN9EZkbOWv8SugCiS7yj0l+o=",
+        "lastModified": 1796735031,
+        "narHash": "sha256-g+M91e6AOpMiqUhbjFO/9VAYBHxgI937+beHqnWyz2o=",
         "owner": "olafkfreund",
         "repo": "nixarchy",
-        "rev": "874a45911031b34e1ae256eefba4e2152a351f57",
+        "rev": "a4e28cfd9371f411a7d28e45912fce2e0e27c7bf",
         "type": "github"
       },
       "original": {
@@ -1486,17 +1486,17 @@
     "omarchy": {
       "flake": false,
       "locked": {
-        "lastModified": 1796623046,
-        "narHash": "sha256-ZxZUMC4w5LfOIx/xAPgT5PKUpzSxbbTsxDVmVc+jFTg=",
+        "lastModified": 1796683722,
+        "narHash": "sha256-TzJHQTqEx3QICtuVyB0x+3CWdDtMoT22wK/+fUgyunY=",
         "owner": "basecamp",
         "repo": "omarchy",
-        "rev": "39d35ba4f451ed784453e6ce96ef1be256a07e3f",
+        "rev": "7efcaf1359c8d35720708692a5b4d3c2297a2489",
         "type": "github"
       },
       "original": {
         "owner": "basecamp",
         "repo": "omarchy",
-        "rev": "39d35ba4f451ed784453e6ce96ef1be256a07e3f",
+        "rev": "7efcaf1359c8d35720708692a5b4d3c2297a2489",
         "type": "github"
       }
     },
@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1796636256,
+        "lastModified": 1796722635,
         "narHash": "sha256-30A4JlBaYYkgoSMegtP6pm3T0oB3li+kjVCsGp7CXfM=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
