@@ -35,17 +35,6 @@ let
             $out/share/wayland-sessions/hyprland.desktop
         ''
       );
-  # The session greetd hands mango. mango manages its own session (it sets
-  # WAYLAND_DISPLAY and XDG_CURRENT_DESKTOP=mango itself and starts
-  # mango-session.target through the pam_systemd user bus), so no uwsm and no
-  # dbus-run-session (the latter would break portal activation on NixOS). The
-  # env here is belt-and-braces.
-  mangoSessionLauncher = pkgs.writeShellScript "mango-session" ''
-    export XDG_CURRENT_DESKTOP=mango
-    export XDG_SESSION_DESKTOP=mango
-    export XDG_SESSION_TYPE=wayland
-    exec ${config.programs.mango.package}/bin/mango
-  '';
 in
 {
 
@@ -96,43 +85,10 @@ in
   # brings Plasma back; nixos/desktop/kde.nix follows the same switch.
   programs.nixarchy.enable = true;
   programs.nixarchy.user = "rodrigo";
-  # MangoWM - dwl-based Wayland compositor, now the DEFAULT session. The module
-  # installs mango and registers a login entry (addLoginEntry defaults to true);
-  # nixarchy/Hyprland stays available as the fallback (omarchy.desktop). Since
-  # nixarchy edge replaced SDDM with greetd (2026-11-28), the session is chosen
-  # by the greetd override below, NOT by services.displayManager.defaultSession
-  # (which only SDDM reads - the "omarchy" value a few lines below is now inert).
-  programs.mango.enable = true;
-
-  # Make mango the session greetd logs into. nixarchy's greetd greeter hardcodes
-  # the omarchy session launcher; here we force the same command with mango's
-  # launcher substituted, keeping the greeter binary, user, palette and xkb
-  # args identical. To go back to omarchy, delete this override (nixarchy's
-  # default then applies) or revert this commit.
-  services.greetd.settings.default_session.command = lib.mkForce (
-    lib.escapeShellArgs [
-      "${config.programs.nixarchy.package}/libexec/nixarchy-greetd"
-      config.programs.nixarchy.user
-      (toString mangoSessionLauncher)
-      (lib.optionalString (
-        config.programs.nixarchy.greeterThemeUser != null
-      ) "/var/lib/nixarchy-greeter/out/current/greetd-colors.conf")
-      config.services.xserver.xkb.layout
-      config.services.xserver.xkb.variant
-    ]
-  );
-
-  # Minimal mango config so the first mango login is usable: a terminal
-  # (ghostty), quit, and reload. Everything else is mango's compiled-in default
-  # (tile layout, no effects; the only built-in bindings are Ctrl+Alt+F1..F12).
-  # A user config at ~/.config/mango/config.conf takes precedence. Deliberately
-  # left unconfigured: a launcher (rofi/walker are not installed), bar/status,
-  # wallpaper, theme, and tag/window navigation keybinds.
-  environment.etc."mango/config.conf".text = ''
-    bind=SUPER,Return,spawn,ghostty
-    bind=SUPER,m,quit
-    bind=SUPER,r,reload_config
-  '';
+  # MangoWM - dwl-based Wayland compositor, disabled for now. Re-enable by
+  # setting this to true; the mangowm flake input and the nixosModules.mango
+  # import in flake.nix stay wired, so this one flag turns it back on.
+  programs.mango.enable = false;
   # `nixarchy-apply` copies ~/.config/nixarchy/apps.nix into this flake before
   # rebuilding. The default is /etc/nixos, which here holds only the stock
   # installer files — not this configuration.
