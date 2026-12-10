@@ -25,18 +25,14 @@
   security.pam.services.sudo.fprintAuth = true;
 
   # Agent shells (OpenCode's `shell` tool, and anything else without a TTY)
-  # cannot answer a sudo password prompt, so a sudo call there hangs until
-  # the tool timeout. Two changes make that usable without changing how the
-  # password itself is checked: cap pam_fprintd at one 3-second probe (the
-  # default is 30 seconds and three tries) so sudo falls through to the
-  # password prompt instead of waiting for a finger that is not on the
-  # sensor, and make sudo's credential cache per-user rather than per-TTY
-  # so a single `sudo -v` in a terminal is reused by the agent's ttyless
-  # shell for 20 minutes.
-  security.pam.services.sudo.rules.auth.fprintd.args = [
-    "timeout=3"
-    "max-tries=1"
-  ];
+  # can answer neither a fingerprint nor a password prompt, so a cold sudo
+  # there now burns pam_fprintd's upstream default — 30 seconds, three
+  # tries — before falling through to the password prompt it also cannot
+  # answer. That is accepted because the longer window is what makes the
+  # sensor usable at the desk, and because the cache below keeps the cost
+  # rare: one `sudo -v` in a real terminal is reused by the ttyless shell
+  # for 20 minutes. login pins no args either, so greeter and sudo now
+  # match at the same 30 seconds / three tries.
   security.sudo.extraConfig = ''
     Defaults timestamp_type=global
     Defaults timestamp_timeout=20
