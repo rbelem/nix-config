@@ -49,6 +49,7 @@ in
     ./bootloader.nix
     ./clamav.nix
     ./display.nix
+    ./docker.nix
     ./forticlient.nix
     ./id.nix
     ./keyboard.nix
