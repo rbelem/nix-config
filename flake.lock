@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1796992441,
-        "narHash": "sha256-Q1FWH+g1kbeuG9mwS4gREBpPq9xXkBEAE/TWdzbQxMM=",
+        "lastModified": 1796989921,
+        "narHash": "sha256-zgNQus6Y3+q7moK+50kiogK4gPh1OVBCX2tUTJfbplA=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "cec51465f3d62775db8d981da7e7fbbd339ee9da",
+        "rev": "9cb38be0fb625342437887c97d9be9a78b3fd7ab",
         "type": "github"
       },
       "original": {
@@ -920,11 +920,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1796988894,
-        "narHash": "sha256-EyuxO6ceE+a1WWNy+kitAoPAhFPB3g3d/KtAKdZcaRI=",
+        "lastModified": 1796903305,
+        "narHash": "sha256-78xPXrj7DrnkA3a33cAolyQB3EK2WfncLJkwzNCASLo=",
         "owner": "olafkfreund",
         "repo": "nixarchy",
-        "rev": "858f5a18d9645be32846364a69a92ded1c69bce2",
+        "rev": "978ab39569e3f2fa165d118569484877ef83ef96",
         "type": "github"
       },
       "original": {
@@ -1078,17 +1078,17 @@
     "nixarchy-herdr": {
       "flake": false,
       "locked": {
-        "lastModified": 1796917490,
-        "narHash": "sha256-oe03ZrTdZBFAwAnk8y5bUBdv1ayqgNO/QYeIMFwTAtw=",
+        "lastModified": 1796894997,
+        "narHash": "sha256-wdJ5Jm+q7K4Q00xxwEjKegiBGgTRxmxaTKKhXpgif2g=",
         "owner": "olafkfreund",
         "repo": "nixarchy-herdr",
-        "rev": "b2a710926f50fe47d4a713542674f53c90de03a9",
+        "rev": "ff1c9240e90829acad7cd6c3895aa36a6a66b553",
         "type": "github"
       },
       "original": {
         "owner": "olafkfreund",
         "repo": "nixarchy-herdr",
-        "rev": "b2a710926f50fe47d4a713542674f53c90de03a9",
+        "rev": "ff1c9240e90829acad7cd6c3895aa36a6a66b553",
         "type": "github"
       }
     },
@@ -1143,17 +1143,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796894212,
-        "narHash": "sha256-TYChj8c2J5KvOedoRxJ9SpxgS/VC22xHSToNUsVflVk=",
+        "lastModified": 1796378857,
+        "narHash": "sha256-x+IrfWcIpEuluJuC4b7Q8OrYoIK0/Wz4YhtkKpTAhB8=",
         "owner": "olafkfreund",
         "repo": "nixarchy-microvm",
-        "rev": "d6cf20dfd0ef71896e7e71afc963ab754537db84",
+        "rev": "562b61f6017e7990cbd918ed51e97c96293af180",
         "type": "github"
       },
       "original": {
         "owner": "olafkfreund",
         "repo": "nixarchy-microvm",
-        "rev": "d6cf20dfd0ef71896e7e71afc963ab754537db84",
+        "rev": "562b61f6017e7990cbd918ed51e97c96293af180",
         "type": "github"
       }
     },
