@@ -160,6 +160,23 @@ in
         inputs.mcp-nixarchy.packages.${pkgs.stdenv.hostPlatform.system}.mcp-nixarchy
       ];
 
+      # xdg-open (generic DE) consults hyprland-mimeapps.list for the
+      # http/https scheme handler before $BROWSER, and the seeded file there
+      # points to omarchy-browser.desktop (the broken launcher; see
+      # environment.sessionVariables.BROWSER below). Manage it here so the
+      # handler resolves to Brave; nixarchy's seed hook leaves an existing
+      # file untouched. force = true: the live seeded regular file has
+      # different content, so without it activation aborts ("would be
+      # clobbered") instead of replacing it.
+      xdg.configFile."hyprland-mimeapps.list" = {
+        text = ''
+          [Default Applications]
+          x-scheme-handler/http=com.brave.Browser.desktop
+          x-scheme-handler/https=com.brave.Browser.desktop
+        '';
+        force = true;
+      };
+
       # Flatpak cannot resolve NixOS's /etc/localtime symlink into the Nix
       # store, so sandboxed apps (e.g. the Flathub Firefox) fall back to UTC
       # even though time.timeZone is America/Manaus. Pass the zone explicitly
@@ -425,6 +442,19 @@ in
 
   # PDFs open in tdf from anything that honours xdg-mime (file manager, xdg-open).
   xdg.mime.defaultApplications."application/pdf" = "tdf.desktop";
+
+  # Brave (Flatpak-provided com.brave.Browser.desktop, no extra desktop file) is the default browser.
+  xdg.mime.defaultApplications."text/html" = "com.brave.Browser.desktop";
+  xdg.mime.defaultApplications."x-scheme-handler/http" = "com.brave.Browser.desktop";
+  xdg.mime.defaultApplications."x-scheme-handler/https" = "com.brave.Browser.desktop";
+
+  # omarchy-launch-browser (BROWSER from Omarchy's shell envs) keeps only the
+  # first word of the default desktop's Exec= — "flatpak" for the Brave
+  # Flatpak entry — so xdg-open silently runs the invalid `flatpak <url>`
+  # and git-credential-oauth never opens a browser. Point BROWSER at the
+  # full command (xdg-open word-splits it); Omarchy's `${BROWSER:-...}`
+  # default then leaves this session value in place in interactive shells.
+  environment.sessionVariables.BROWSER = "flatpak run com.brave.Browser";
 
   system.stateVersion = "23.11"; # Did you read the comment?
 }
