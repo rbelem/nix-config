@@ -77,13 +77,13 @@ in
   ];
 
   # The desktop is nixarchy (olafkfreund/nixarchy): Omarchy vendored for
-  # NixOS, imported as its NixOS module — its session (through UWSM), Install
-  # menu, theme engine and updater. This replaced the port that used to live
-  # in nixos/desktop/omarchy (deleted; see docs/nixarchy-gap-analysis.md), of
-  # which the deliberate differences merged away are: the UWSM-avoidance
-  # (nixarchy runs the session through UWSM) and the vendored hyprland.lua
-  # (replaced by the looknfeel.lua user file below). Setting enable to false
-  # brings Plasma back; nixos/desktop/kde.nix follows the same switch.
+  # NixOS, imported as its NixOS module — its session, Install menu, theme
+  # engine and updater. This replaced the port that used to live in
+  # nixos/desktop/omarchy (deleted; see docs/nixarchy-gap-analysis.md), of
+  # which the deliberate differences merged away are: the vendored
+  # hyprland.lua (replaced by the looknfeel.lua user file below). Setting
+  # enable to false brings Plasma back; nixos/desktop/kde.nix follows the
+  # same switch.
   programs.nixarchy.enable = true;
   programs.nixarchy.user = "rodrigo";
   # MangoWM - dwl-based Wayland compositor, disabled for now. Re-enable by
@@ -102,15 +102,24 @@ in
   # against the store copy and is unaffected.
   services.displayManager.defaultSession = "omarchy";
 
-  # The omarchy SDDM greeter has no session picker: it picks the FIRST
-  # session whose name contains "uwsm" (fair on Arch/omarchy's single
-  # session; wrong here, where nixpkgs' generic "Hyprland (uwsm-managed)"
-  # entry also matches. nixarchy's own session launches uwsm directly via
-  # omarchy-session — that chain is what must stay). So withUWSM keeps
-  # nixarchy's default (true), and the generic uwsm desktop is instead
-  # dropped from the session list SDDM is handed: the greeter's hunt then
-  # misses and falls back to the default session (omarchy), and SDDM's
-  # persisted LastSession (/var/lib/sddm/state.conf, root-only) is
+  # nixarchy edge (quattro) defaults to the greetd backend; its session is
+  # the native systemd one: omarchy-session runs `omarchy-system-session
+  # start`, bringing up omarchy-hyprland.service / omarchy-session.target
+  # and the old UWSM user units are gone. nixpkgs greetd.service has
+  # restartIfChanged = false, so `nixos-rebuild switch` leaves a running
+  # greeter on its previous --config after session-unit changes; the
+  # session then dies at once and the login loops. Recover with
+  # `sudo systemctl restart greetd.service` or a reboot.
+  #
+  # The sddm.settings override below is inert on the greetd backend and
+  # only applies to the sddm backend. There, the omarchy SDDM greeter has no
+  # session picker: it picks the FIRST session whose name contains "uwsm"
+  # (fair on Arch/omarchy's single session; wrong here, where nixpkgs'
+  # generic "Hyprland (uwsm-managed)" entry also matches. So withUWSM
+  # keeps nixarchy's default (true), and the generic uwsm desktop is
+  # instead dropped from the session list SDDM is handed: the greeter's
+  # hunt then misses and falls back to the default session (omarchy), and
+  # SDDM's persisted LastSession (/var/lib/sddm/state.conf, root-only) is
   # neutralized the same way, by pointing at a session file that no longer
   # exists. The plain hyprland.desktop goes too: SDDM's session fallback
   # (SessionModel.lastIndex, 0 when state.conf is unreadable) is the
