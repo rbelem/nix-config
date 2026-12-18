@@ -212,4 +212,8 @@ rec {
   # (npm @bitwarden/cli). Intentionally NOT installed on the VPS (zet
   # host) — see nixos/hosts/zet/default.nix for the rationale.
   bitw = pkgs.callPackage ./bitw { };
+
+  # darkline — Darkline PDF viewer/editor CLI + darkline-desktop GUI
+  # (prebuilt Anoma.ly tarballs, pinned dev channel)
+  darkline = pkgs.callPackage ./darkline { };
 }

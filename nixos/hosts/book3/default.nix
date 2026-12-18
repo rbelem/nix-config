@@ -433,6 +433,7 @@ in
     yaru-theme
     libsecret
     tdf # terminal PDF viewer; draws via the kitty graphics protocol (ghostty)
+    darkline
     # tdf ships no .desktop file, so the default-PDF association below has
     # nothing to point at without this. Ghostty is invoked explicitly because
     # Terminal=true depends on a default terminal being configured in gio.
@@ -449,8 +450,8 @@ in
     })
   ];
 
-  # PDFs open in tdf from anything that honours xdg-mime (file manager, xdg-open).
-  xdg.mime.defaultApplications."application/pdf" = "tdf.desktop";
+  # PDFs open in darkline-desktop from anything that honours xdg-mime (file manager, xdg-open).
+  xdg.mime.defaultApplications."application/pdf" = "anomaly.darkline.desktop";
 
   # Brave (Flatpak-provided com.brave.Browser.desktop, no extra desktop file) is the default browser.
   xdg.mime.defaultApplications."text/html" = "com.brave.Browser.desktop";
