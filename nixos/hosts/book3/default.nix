@@ -95,6 +95,15 @@ in
   # installer files — not this configuration.
   programs.nixarchy.flake = "/home/rodrigo/Workspace/github.com/rbelem/nix-config";
 
+  # Leave a live native session alone on nixos-rebuild switch. Each omarchy
+  # bump changes omarchy-hyprland.service; stopping it triggers its
+  # OnSuccess=omarchy-session-shutdown.target (logout), and the restart then
+  # runs under the lingering user manager without logind device ACLs and
+  # crashes with CBackend::create() failed (2026-12-18, left at greeter).
+  # Keep the running unit until logout or reboot, then the next session starts
+  # from the new generation.
+  systemd.user.services.omarchy-hyprland.restartIfChanged = false;
+
   # Greeter must select the Nixarchy session (omarchy.desktop): Hyprland's
   # stock uwsm session starts with the user's ~/.config/hypr/hyprland.lua and
   # dies when it does not exist (v0.56: "Couldn't generate default config" →
