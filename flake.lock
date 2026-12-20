@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1797650438,
-        "narHash": "sha256-BqTdhyN9axwqMTAuNz+Ko+9FgAqmgYsz3LVyeq9rMwE=",
+        "lastModified": 1797744937,
+        "narHash": "sha256-+gcNBziFBuVnbIEKXWb1qbtAA/Ycw5VAoHNh5Y1KoTE=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "dbd56f0d0026424762b98dd74319a88146303de7",
+        "rev": "e429c5c15d96a9ab6ba2119e3a2ab82f9b31d147",
         "type": "github"
       },
       "original": {
@@ -920,11 +920,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1797696872,
-        "narHash": "sha256-qEJp/QQr+YiDi5c85/l4yBFvutndU122OaMipT9N0Cc=",
+        "lastModified": 1797748203,
+        "narHash": "sha256-ubvdRnKvbuLruaH3wWV5zkbuqpEIGUN+qEgWSinYVig=",
         "owner": "olafkfreund",
         "repo": "nixarchy",
-        "rev": "e0acb7b447d15a0e6970d385d36b3442d017b16b",
+        "rev": "e86e12f107b0840a1b1ee93a69866efcd2c9bb11",
         "type": "github"
       },
       "original": {
@@ -1486,17 +1486,17 @@
     "omarchy": {
       "flake": false,
       "locked": {
-        "lastModified": 1797664347,
-        "narHash": "sha256-1zhSdwU+Ix01NCr7OQaPfNeApKB+LUs/Jbr4uoCaHJI=",
+        "lastModified": 1797742454,
+        "narHash": "sha256-qLDjAOyMgGjzl1cHfVe9sr2PYsGVHYtroyARL1PdkEM=",
         "owner": "basecamp",
         "repo": "omarchy",
-        "rev": "9623d416d69cca1d4c3429ab9a5e3a58e4eb9f17",
+        "rev": "950c0ec740fa023cdb3b80f6a5c368bf39a17cb0",
         "type": "github"
       },
       "original": {
         "owner": "basecamp",
         "repo": "omarchy",
-        "rev": "9623d416d69cca1d4c3429ab9a5e3a58e4eb9f17",
+        "rev": "950c0ec740fa023cdb3b80f6a5c368bf39a17cb0",
         "type": "github"
       }
     },
@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1797673215,
+        "lastModified": 1797759617,
         "narHash": "sha256-7jlFlrl3vR6/vKGvXCGNktwdfqP3rfDfxrMiidmY7/o=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
