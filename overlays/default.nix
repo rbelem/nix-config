@@ -38,20 +38,31 @@ in
   modifications = final: prev: {
     # devbox 0.22.0 (nixpkgs unstable still ships 0.18.4).
     # Drop this once nixpkgs catches up.
-    devbox = prev.devbox.overrideAttrs (finalAttrs: _old: {
-      version = "0.22.0";
-      src = final.fetchFromGitHub {
-        owner = "jetify-com";
-        repo = "devbox";
-        tag = finalAttrs.version;
-        hash = "sha256-/qXHaUubRCVESbPrnxabdXP/0uUk0DSIUGSsWvKV2S0=";
-      };
-      vendorHash = "sha256-YrE6OR+21Nwf6EFAJkZk7HSN3t+JzA4TgRNH+ziQYYQ=";
-      ldflags = [
-        "-s"
-        "-w"
-        "-X go.jetify.com/devbox/internal/build.Version=${finalAttrs.version}"
-      ];
+    devbox = prev.devbox.overrideAttrs (
+      finalAttrs: _old: {
+        version = "0.22.0";
+        src = final.fetchFromGitHub {
+          owner = "jetify-com";
+          repo = "devbox";
+          tag = finalAttrs.version;
+          hash = "sha256-/qXHaUubRCVESbPrnxabdXP/0uUk0DSIUGSsWvKV2S0=";
+        };
+        vendorHash = "sha256-YrE6OR+21Nwf6EFAJkZk7HSN3t+JzA4TgRNH+ziQYYQ=";
+        ldflags = [
+          "-s"
+          "-w"
+          "-X go.jetify.com/devbox/internal/build.Version=${finalAttrs.version}"
+        ];
+      }
+    );
+
+    # nixpkgs 27.05pre1143173 bumped proton-vpn to 4.22.0, whose Python
+    # distribution is proton-vpn-gtk-app, but kept pname = "proton-vpn".
+    # pythonMetadataCheckPhase then fails ("No package metadata was found for
+    # proton-vpn"). Keep the attribute/binary name and correct pname until
+    # nixpkgs fixes it.
+    proton-vpn = prev.proton-vpn.overrideAttrs (_old: {
+      pname = "proton-vpn-gtk-app";
     });
   };
 
