@@ -64,6 +64,23 @@ in
     proton-vpn = prev.proton-vpn.overrideAttrs (_old: {
       pname = "proton-vpn-gtk-app";
     });
+
+    # nixpkgs now defaults clangStdenv to Clang 23, which rejects the
+    # Objective-C in gnustep-base 1.29 (the -fconstant-string-class configure
+    # probe and __block on an instance variable). Build the GNUstep stack with
+    # Clang 21, the compiler it built with before the toolchain bump.
+    gnustep-libobjc = prev.gnustep-libobjc.override {
+      clangStdenv = prev.llvmPackages_21.stdenv;
+    };
+    gnustep-make = prev.gnustep-make.override {
+      clangStdenv = prev.llvmPackages_21.stdenv;
+      gnustep-libobjc = final.gnustep-libobjc;
+    };
+    gnustep-base = prev.gnustep-base.override {
+      clangStdenv = prev.llvmPackages_21.stdenv;
+      gnustep-libobjc = final.gnustep-libobjc;
+      gnustep-make = final.gnustep-make;
+    };
   };
 
   # Override systemd to v258 from pinned nixpkgs-old (nixos-25.11).
