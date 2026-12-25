@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798179668,
-        "narHash": "sha256-rryS45u07x7IvGulpAe+VQ+VDZ7mKbjH9MzINp+N1Nw=",
+        "lastModified": 1798189176,
+        "narHash": "sha256-WE6R78Rj+B4ztyb3sTdXX6jtRb3h7V4XrLok81ssLjk=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "0f725ce2ceef07919739de704a96b76fd97b7f0c",
+        "rev": "def3927e516bc9b9ce72a821b71a036ffe8cf198",
         "type": "github"
       },
       "original": {
@@ -1453,11 +1453,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1798105019,
+        "lastModified": 1798191481,
         "narHash": "sha256-7jlFlrl3vR6/vKGvXCGNktwdfqP3rfDfxrMiidmY7/o=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
