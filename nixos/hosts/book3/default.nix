@@ -86,6 +86,20 @@ in
   # same switch.
   programs.nixarchy.enable = true;
   programs.nixarchy.user = "rodrigo";
+
+  # Qt 6.12.1's QQuickDeliveryAgent can start its frame-synchronous hover
+  # timer with a negative remaining interval when the 100ms deadline passes
+  # between the two clock reads in flushFrameSynchronousEvents. cards 0.1.0's
+  # test turns warnings into failures, so that race aborts the build. Turn off
+  # the synthetic frame-sync hover delivery for the test only; its mouse moves
+  # deliver hover directly.
+  programs.nixarchy.apps.cards.package =
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.cards.overrideAttrs
+      (old: {
+        preCheck = (old.preCheck or "") + ''
+          export QT_QUICK_FRAME_SYNCHRONOUS_HOVER_INTERVAL=-1
+        '';
+      });
   # MangoWM - dwl-based Wayland compositor, disabled for now. Re-enable by
   # setting this to true; the mangowm flake input and the nixosModules.mango
   # import in flake.nix stay wired, so this one flag turns it back on.
