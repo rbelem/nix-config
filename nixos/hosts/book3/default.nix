@@ -100,6 +100,22 @@ in
           export QT_QUICK_FRAME_SYNCHRONOUS_HOVER_INTERVAL=-1
         '';
       });
+
+  # checkmate's software-rendered Qt Quick 3D tests take minutes under a
+  # loaded 12-job build and trip their 4s subprocess wait and 300s QTest
+  # watchdog. Give them headroom, and keep the build itself from
+  # oversubscribing the machine (12 jobs x 12 threads) below.
+  programs.nixarchy.apps.checkmate.package =
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.checkmate.overrideAttrs
+      (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace tests/checkmate_tests.cpp \
+            --replace-fail 'QProcess::NotRunning,4000' 'QProcess::NotRunning,15000'
+        '';
+        preCheck = (old.preCheck or "") + ''
+          export QTEST_FUNCTION_TIMEOUT=600000
+        '';
+      });
   # MangoWM - dwl-based Wayland compositor, disabled for now. Re-enable by
   # setting this to true; the mangowm flake input and the nixosModules.mango
   # import in flake.nix stay wired, so this one flag turns it back on.
@@ -385,6 +401,12 @@ in
     "root"
     "rodrigo"
   ];
+
+  # 12 cores as max-jobs=auto x cores=auto meant 144 parallel compiler
+  # threads, starving software-rendered tests and spiking temporary disk use.
+  # Two six-core jobs keep all 12 cores busy without oversubscription.
+  nix.settings.max-jobs = lib.mkForce 2;
+  nix.settings.cores = lib.mkForce 6;
 
   # Targeted sudo NOPASSWD for the unattended update pipeline
   # (devbox-global/bin/system-update). Only these two exact commands are
