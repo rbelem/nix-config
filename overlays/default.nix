@@ -65,6 +65,20 @@ in
       pname = "proton-vpn-gtk-app";
     });
 
+    # CPython 3.14.11 sets html_search_scorer to tools/static/search_scorer.js,
+    # a path relative to Doc/ that Sphinx opens from the build root, so the
+    # docs build fails with FileNotFoundError. Expose Doc/tools beside it.
+    python314 = prev.python314.overrideAttrs (old: {
+      passthru = (old.passthru or { }) // {
+        doc = old.passthru.doc.overrideAttrs (docOld: {
+          preBuildSphinx = (docOld.preBuildSphinx or "") + ''
+            ln -s Doc/tools tools
+          '';
+        });
+      };
+    });
+    python3 = final.python314;
+
     # nixpkgs now defaults clangStdenv to Clang 23, which rejects the
     # Objective-C in gnustep-base 1.29 (the -fconstant-string-class configure
     # probe and __block on an instance variable). Build the GNUstep stack with
