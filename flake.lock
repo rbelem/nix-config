@@ -1508,11 +1508,11 @@
         "openlogi": "openlogi_2"
       },
       "locked": {
-        "lastModified": 1798125387,
-        "narHash": "sha256-W+2CdtqOaP3XEN87xARMlmdP7HDVTPWh2+l1XMB13EI=",
+        "lastModified": 1798262132,
+        "narHash": "sha256-ISIHoisdAnKkrMlL7RNHaKbapFzc1ZhtdjyJJBNWZHw=",
         "owner": "AprilNEA",
         "repo": "OpenLogi",
-        "rev": "de4fc41326a13a1a03ae641763286ae140bd7602",
+        "rev": "426ed9656cdc346e8e84fef000b8840b637896a2",
         "type": "github"
       },
       "original": {
