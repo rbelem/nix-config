@@ -351,6 +351,9 @@ in
       "L+ /home/rodrigo/.config/hypr/input.lua - - - - ${inputLua}"
       "L+ /home/rodrigo/.local/share/icons/Yaru-blue - - - - /run/current-system/sw/share/icons/Yaru-blue"
       "C+ /home/rodrigo/.local/share/applications/omarchy-Zoom.desktop 0644 rodrigo users - ${zoomWebappHiding}"
+      # Nix build temporary directories live on /home (51 GiB free), not the
+      # 96 GiB root filesystem whose store is nearly full.
+      "d /home/nix-build 0755 root root - -"
     ];
 
   # VM-only login for `nixos-rebuild build-vm`. The real machine keeps no
@@ -407,6 +410,7 @@ in
   # Two six-core jobs keep all 12 cores busy without oversubscription.
   nix.settings.max-jobs = lib.mkForce 2;
   nix.settings.cores = lib.mkForce 6;
+  nix.settings.build-dir = "/home/nix-build";
 
   # Targeted sudo NOPASSWD for the unattended update pipeline
   # (devbox-global/bin/system-update). Only these two exact commands are
