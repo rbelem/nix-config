@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1798191481,
+        "lastModified": 1798277617,
         "narHash": "sha256-7jlFlrl3vR6/vKGvXCGNktwdfqP3rfDfxrMiidmY7/o=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
