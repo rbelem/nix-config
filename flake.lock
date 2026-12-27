@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798354646,
-        "narHash": "sha256-xsKtVtT3Imvb0iuFpXQTyLbi7z9+D6g1G2n0GxdqWoA=",
+        "lastModified": 1798355370,
+        "narHash": "sha256-EXixdwD8LHsed92JUBOXQ53JdsQKPVz24JFxaUP/7/w=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "d8566af5a911177feb4d50172436830d10bfd397",
+        "rev": "fbb780e37d365128c1dc9685b267fe69826391cd",
         "type": "github"
       },
       "original": {
@@ -1508,11 +1508,11 @@
         "openlogi": "openlogi_2"
       },
       "locked": {
-        "lastModified": 1798284855,
-        "narHash": "sha256-iOA/waum8IOWWFESg3A7b+5VclazL22Y5qGqy+SJj00=",
+        "lastModified": 1798358663,
+        "narHash": "sha256-8HFtoxc13LdYY5dPbKyveXDwzGU8pDo1hUTazjkLc0o=",
         "owner": "AprilNEA",
         "repo": "OpenLogi",
-        "rev": "e5cfa3f7d76d1e41020e21cbcb1b66da7f32ce5e",
+        "rev": "43d4fb8285bf43ed50db7d1d77575297cdc85162",
         "type": "github"
       },
       "original": {
