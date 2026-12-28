@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798425653,
-        "narHash": "sha256-roN6uSlNmq/dnc1v4wn3dJKlLokMj13AyQvdtP8pmeE=",
+        "lastModified": 1798451245,
+        "narHash": "sha256-Ggj+9cw8dHnLu6ml0fXICFvLbSmZmdBTrOqTs6s4nJ8=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "9e726e6fd69b971b39a84042e6790dec448c240a",
+        "rev": "3c004dd89f69ce299c74147e0ee63bbaeb268bc0",
         "type": "github"
       },
       "original": {
@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1798364226,
+        "lastModified": 1798450940,
         "narHash": "sha256-7jlFlrl3vR6/vKGvXCGNktwdfqP3rfDfxrMiidmY7/o=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
