@@ -711,11 +711,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798517409,
-        "narHash": "sha256-h0iqgYBRiaErLzraSclq4xOPKZ9wnCeOiYI/SdlQ/Kw=",
+        "lastModified": 1798590693,
+        "narHash": "sha256-G0lSqV3Kofkk4LGP+yUqVhcjuzyOuGuOiHLeQzadFz4=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "c2dfcc45cc3c2f6e8efef02706dc8b4098dba4e8",
+        "rev": "0ad5688fe7013b5fb44854ccdaa1ed76d3f8894c",
         "type": "github"
       },
       "original": {
