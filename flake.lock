@@ -1453,11 +1453,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -1508,11 +1508,11 @@
         "openlogi": "openlogi_2"
       },
       "locked": {
-        "lastModified": 1798634060,
-        "narHash": "sha256-pcXhobnsPKoEz0j/d6aRoVKIAuWe1nNQ3mzRT8mikNI=",
+        "lastModified": 1798635174,
+        "narHash": "sha256-8FHsxoZgtb8KpnEPDoQsEEOPzyk328FF9z14EvuqA3Q=",
         "owner": "AprilNEA",
         "repo": "OpenLogi",
-        "rev": "8c6a0bcae3b34717a2ebfe7bc3f0ab4f98c2172a",
+        "rev": "718a55ee2ae58e29390be9b948620922463bbc3d",
         "type": "github"
       },
       "original": {
