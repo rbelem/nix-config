@@ -1508,11 +1508,11 @@
         "openlogi": "openlogi_2"
       },
       "locked": {
-        "lastModified": 1798621286,
-        "narHash": "sha256-QfAUs0AoEpBXTfc4kCOQM8OiR4HdMpDaX6Y7iYjAOiY=",
+        "lastModified": 1798624244,
+        "narHash": "sha256-OmoZlca/3MMcOA2qCHpsnV7DdynPPhMc8f2EnFa64Jo=",
         "owner": "AprilNEA",
         "repo": "OpenLogi",
-        "rev": "1aa2d4370c14d2e854977e66905b2c335932d9d5",
+        "rev": "f040f8c885ba7aa6698fe3e876963d0aaaa56d14",
         "type": "github"
       },
       "original": {
@@ -1806,7 +1806,7 @@
     "zet-repo": {
       "flake": false,
       "locked": {
-        "lastModified": 1798536838,
+        "lastModified": 1798623651,
         "narHash": "sha256-7jlFlrl3vR6/vKGvXCGNktwdfqP3rfDfxrMiidmY7/o=",
         "path": "/home/rodrigo/Workspace/github.com/rbelem/zet",
         "type": "path"
